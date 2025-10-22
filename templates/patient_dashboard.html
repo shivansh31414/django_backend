@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-white overflow-hidden shadow-lg rounded-xl border border-gray-200">
+    <div class="px-6 py-8">
+        <div class="flex flex-col sm:flex-row items-center">
+            {% if user.profile_picture %}
+                <img class="w-24 h-24 rounded-full object-cover border-4 border-blue-200 shadow-lg" src="{{ user.profile_picture.url }}" alt="Profile picture">
+            {% endif %}
+            <div class="mt-4 sm:mt-0 sm:ml-6 text-center sm:text-left">
+                <h2 class="text-3xl font-bold text-gray-900">Welcome, {{ user.first_name }}!</h2>
+                <p class="text-lg text-blue-600 font-medium">Patient Dashboard</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-200 px-6 py-8">
+        <dl class="space-y-6">
+            <div class="flex justify-between">
+                <dt class="text-sm font-medium text-gray-500">Full Name</dt>
+                <dd class="text-sm text-gray-900 font-medium">{{ user.first_name }} {{ user.last_name }}</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt class="text-sm font-medium text-gray-500">Username</dt>
+                <dd class="text-sm text-gray-900 font-medium">{{ user.username }}</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt class="text-sm font-medium text-gray-500">Email Address</dt>
+                <dd class="text-sm text-gray-900 font-medium">{{ user.email }}</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt class="text-sm font-medium text-gray-500">Address</dt>
+                <dd class="text-sm text-gray-900 font-medium text-right">
+                    {{ user.address_line1 }}<br>
+                    {{ user.city }}, {{ user.state }} {{ user.pincode }}
+                </dd>
+            </div>
+        </dl>
+    </div>
+</div>
+{% endblock %}
